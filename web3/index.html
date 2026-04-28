@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFashion — Магазин Стилю</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <h2 onclick="location.reload()" style="cursor:pointer">UFashion</h2>
+        <input type="text" placeholder="Пошук товарів..." id="search" oninput="applyFilters()">
+        <div class="nav-buttons">
+            <button class="btn-icon" onclick="openLogin()">Вхід</button>
+            <button class="btn-icon" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </div>
+</nav>
+
+<section class="news-section">
+    <div class="container">
+        <h2 class="section-title">Останні новини</h2>
+        <div id="news-accordion" class="news-accordion"></div>
+        <button id="loadMoreNewsBtn" class="load-more" onclick="loadMoreNews()">Більше новин</button>
+    </div>
+</section>
+
+<section class="shop-section">
+    <div class="container">
+        <h2 class="section-title">Каталог товарів</h2>
+
+        <div class="controls">
+            <select id="filter" onchange="applyFilters()">
+                <option value="all">Усі категорії</option>
+                <option value="shirt">Футболки та Худі</option>
+                <option value="pants">Штани та Джинси</option>
+            </select>
+
+            <select id="sort" onchange="applyFilters()">
+                <option value="default">Сортувати за...</option>
+                <option value="name">Назвою (А-Я)</option>
+                <option value="price">Ціною (0-9)</option>
+            </select>
+
+            <div class="price-inputs">
+                <input type="number" id="minPrice" placeholder="Мін. ціна" oninput="applyFilters()">
+                <input type="number" id="maxPrice" placeholder="Макс. ціна" oninput="applyFilters()">
+            </div>
+        </div>
+
+        <div id="products" class="products-grid"></div>
+        <button id="loadMoreBtn" class="load-more" onclick="loadMore()">Показати більше товарів</button>
+    </div>
+</section>
+
+<section class="charts-section container">
+    <h2 class="section-title">Аналітика популярності</h2>
+    <div class="chart-controls">
+        <button onclick="showChart('pie')">Кругова</button>
+        <button onclick="showChart('bar')">Гістограма</button>
+        <button onclick="showChart('line')">Графік</button>
+    </div>
+    <div class="chart-container">
+        <canvas id="myChart"></canvas>
+    </div>
+</section>
+
+<button id="topBtn" onclick="scrollToTop()">⬆</button>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3>Вхід у систему</h3>
+        <input type="email" id="loginEmail" placeholder="Ваш Email">
+        <input type="password" id="loginPass" placeholder="Пароль">
+        <button onclick="handleLogin()">Увійти</button>
+        <button class="btn-close-text" onclick="closeModal()">Закрити</button>
+    </div>
+</div>
+
+<div id="cart" class="cart-sidebar">
+    <div class="cart-header">
+        <h3>Ваш кошик</h3>
+        <button onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items-list"></div>
+    <div class="cart-footer">
+        <p>Всього: <span id="totalPrice">0</span> грн</p>
+        <button class="btn-order" onclick="confirmOrder()">Оформити замовлення</button>
+    </div>
+</div>
+
+<div id="adModal" class="modal">
+    <div class="modal-content ad-box">
+        <div class="ad-badge">Акція</div>
+        <h3> Тільки сьогодні!</h3>
+        <p>Отримайте знижку <strong>-20%</strong> на всі худі!</p>
+        <hr>
+        <button id="closeAdBtn" class="btn-ad-close" disabled>Зачекайте (5)</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
